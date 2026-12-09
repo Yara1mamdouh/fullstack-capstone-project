@@ -10,12 +10,16 @@ export default function Navbar() {
                 <ul className="navbar-nav">
                     {/* Task 1: Add links to Home and Gifts below*/}
                     <li className="nav-item">
-                        <a className="nav-link" href="/home.html">Home</a>
-                    </li>
-
+    <Link className="nav-link" to="/">Home</Link>
+</li>
                     <li className="nav-item">
                         <Link className="nav-link" to="/app">Gifts</Link>
                     </li>
+                    <li className="nav-item">
+    <Link className="nav-link" to="/app/search">
+        Search
+    </Link>
+</li>
                 </ul>
             </div>
         </nav>

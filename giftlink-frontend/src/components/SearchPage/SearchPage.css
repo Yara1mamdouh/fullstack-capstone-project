@@ -1,26 +1,149 @@
+/* Overall page styling */
+.search-page {
+    padding-bottom: 40px;
+}
+
 /* Task 1: Style the search input field */
 .search-input {
-    /* Insert specific CSS properties here */
+    padding: 12px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+.search-input:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.25);
+    outline: none;
 }
 
 /* Task 2: Style the search button */
 .search-button {
-    /* Insert specific CSS properties here */
+    padding: 10px 25px;
+    font-weight: bold;
+    border-radius: 6px;
+    transition: background-color 0.3s ease;
+}
+
+.search-button:hover {
+    background-color: #0056b3;
 }
 
 /* Task 3: Customize dropdown filters */
-.dropdown-filter {
-    /* Insert specific CSS properties here */
+.dropdown-filter,
+.filter-section .form-select {
+    padding: 10px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    margin-bottom: 12px;
 }
 
 /* Task 4: Style the age range slider */
-.age-range-slider {
-    /* Insert specific CSS properties here */
+.age-range-slider,
+.filter-section .form-range {
+    width: 100%;
+    cursor: pointer;
+    margin-top: 10px;
+    margin-bottom: 15px;
+}
+
+/* Filter section */
+.filter-section {
+    background-color: #f8f9fa;
+    border-radius: 8px;
+}
+
+.filter-section h5 {
+    font-weight: bold;
+    margin-bottom: 15px;
 }
 
 /* Task 5: Enhance search results cards appearance */
-.search-results-card {
-    /* Insert specific CSS properties here */
+.search-results-card,
+.search-result-card {
+    border: 1px solid #dee2e6;
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: #ffffff;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-/* Additional placeholders for tasks 6 to 10 */
+/* Task 7: Hover effect */
+.search-results-card:hover,
+.search-result-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* Task 6: Style the no products found message */
+.no-results {
+    text-align: center;
+    padding: 20px;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+/* Task 8: Display images appropriately */
+.search-image-placeholder {
+    width: 100%;
+    height: 200px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #f8f9fa;
+    overflow: hidden;
+}
+
+.search-result-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.no-image-available {
+    color: #6c757d;
+    font-size: 16px;
+}
+
+/* Search result card content */
+.search-result-card .card-body {
+    padding: 18px;
+}
+
+.search-result-card .card-title {
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.search-result-card .card-text {
+    margin-bottom: 8px;
+}
+
+/* Task 9: Responsive layout */
+@media (max-width: 768px) {
+    .search-page {
+        margin-top: 20px;
+    }
+
+    .search-input {
+        font-size: 14px;
+    }
+
+    .search-button {
+        padding: 10px 15px;
+    }
+
+    .search-image-placeholder {
+        height: 180px;
+    }
+}
+
+/* Task 10: Overall page styling */
+.search-page h2 {
+    font-weight: bold;
+    color: #343a40;
+}
+
+.search-result-card {
+    cursor: pointer;
+}
