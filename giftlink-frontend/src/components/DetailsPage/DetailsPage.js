@@ -6,30 +6,37 @@ import './DetailsPage.css';
 function DetailsPage() {
     const navigate = useNavigate();
     const { productId } = useParams();
+
     const [gift, setGift] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
 
     useEffect(() => {
-        // Task 1: Check for authentication and redirect
+        // Task 1: Check authentication
         // Authentication is not required in this simplified version.
 
-        // get the gift to be rendered on the details page
+        // Reset states when productId changes
+        setLoading(true);
+        setError(null);
+        setGift(null);
+
+        // Task 2: Fetch gift details
         const fetchGift = async () => {
             try {
-                // Task 2: Fetch gift details
                 const response = await fetch(
                     `${urlConfig.backendUrl}/api/gifts/${productId}`
                 );
 
                 if (!response.ok) {
-                    throw new Error('Network response was not ok');
+                    throw new Error('Failed to fetch gift details');
                 }
 
                 const data = await response.json();
                 setGift(data);
+
             } catch (error) {
                 setError(error.message);
+
             } finally {
                 setLoading(false);
             }
@@ -37,17 +44,17 @@ function DetailsPage() {
 
         fetchGift();
 
-        // Task 3: Scroll to top on component mount
+        // Task 3: Scroll to top
         window.scrollTo(0, 0);
 
     }, [productId]);
 
+    // Task 4: Handle back button
     const handleBackClick = () => {
-        // Task 4: Handle back click
         navigate('/app');
     };
 
-    //The comments have been hardcoded for this project.
+    // Hardcoded comments for this project
     const comments = [
         {
             author: "John Doe",
@@ -71,50 +78,100 @@ function DetailsPage() {
         }
     ];
 
-    if (loading) return <div>Loading...</div>;
-    if (error) return <div>Error: {error}</div>;
-    if (!gift) return <div>Gift not found</div>;
+    if (loading) {
+        return <div className="container mt-5">Loading...</div>;
+    }
+
+    if (error) {
+        return <div className="container mt-5">Error: {error}</div>;
+    }
+
+    if (!gift) {
+        return <div className="container mt-5">Gift not found</div>;
+    }
 
     return (
         <div className="container mt-5">
-            <button className="btn btn-secondary mb-3" onClick={handleBackClick}>Back</button>
+
+            <button
+                className="btn btn-secondary mb-3"
+                onClick={handleBackClick}
+            >
+                Back
+            </button>
 
             <div className="card product-details-card">
+
                 <div className="card-header text-white">
                     <h2 className="details-title">{gift.name}</h2>
                 </div>
 
                 <div className="card-body">
+
+                    {/* Task 5: Display gift image */}
                     <div className="image-placeholder-large">
                         {gift.image ? (
-                            // Task 5: Display gift image
-                            <img src={gift.image} alt={gift.name} />
+                            <img
+                                className="product-image-large"
+                                src={gift.image}
+                                alt={gift.name}
+                            />
                         ) : (
-                            <div className="no-image-available-large">No Image Available</div>
+                            <div className="no-image-available-large">
+                                No Image Available
+                            </div>
                         )}
                     </div>
 
                     {/* Task 6: Display gift details */}
-                    <p><strong>Category:</strong> {gift.category}</p>
-                    <p><strong>Condition:</strong> {gift.condition}</p>
-                    <p><strong>Date Added:</strong> {new Date(gift.date_added * 1000).toLocaleDateString()}</p>
-                    <p><strong>Age (Years):</strong> {gift.age_years}</p>
-                    <p><strong>Description:</strong> {gift.description}</p>
+                    <p>
+                        <strong>Category:</strong> {gift.category}
+                    </p>
+
+                    <p>
+                        <strong>Condition:</strong> {gift.condition}
+                    </p>
+
+                    <p>
+                        <strong>Date Added:</strong>{" "}
+                        {new Date(
+                            gift.date_added * 1000
+                        ).toLocaleDateString()}
+                    </p>
+
+                    <p>
+                        <strong>Age (Years):</strong> {gift.age_years}
+                    </p>
+
+                    <p>
+                        <strong>Description:</strong> {gift.description}
+                    </p>
+
                 </div>
             </div>
 
+            {/* Task 7: Render comments */}
             <div className="comments-section mt-4">
+
                 <h3 className="mb-3">Comments</h3>
 
-                {/* Task 7: Render comments section by using the map function to go through all the comments */}
                 {comments.map((comment, index) => (
                     <div key={index} className="card mb-3">
+
                         <div className="card-body">
-                            <p className="comment-author"><strong>{comment.author}:</strong></p>
-                            <p className="comment-text">{comment.comment}</p>
+
+                            <p className="comment-author">
+                                <strong>{comment.author}:</strong>
+                            </p>
+
+                            <p className="comment-text">
+                                {comment.comment}
+                            </p>
+
                         </div>
                     </div>
                 ))}
+
             </div>
         </div>
     );
