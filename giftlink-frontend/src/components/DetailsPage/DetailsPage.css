@@ -1,36 +1,26 @@
-/* Style for image placeholder */
 .image-placeholder-large {
-    /* Task 1 styling */
-    {{insert code here}}
+    width: 100%;
+    height: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #f8f9fa;
+    overflow: hidden;
+    border-radius: 8px;
 }
 
-/* Style for product image */
-.product-image-large {
-    /* Task 2 styling */
-    {{insert code here}}
+.image-placeholder-large img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
 }
 
-/* Style for 'no image available' placeholder */
 .no-image-available-large {
-    /* Task 3 styling */
-    {{insert code here}}
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    color: #6c757d;
+    font-size: 18px;
 }
-
-/* Style for card header */
-.card-header {
-    /* Task 4 styling */
-    {{insert code here}}
-}
-
-/* Style for details title */
-.details-title {
-    /* Task 5 styling */
-    {{insert code here}}
-}
-
-/* Style for comments section */
-.comments-section {
-    /* Task 6 styling */
-    {{insert code here}}
-}
-
