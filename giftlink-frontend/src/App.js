@@ -5,6 +5,8 @@ import DetailsPage from './components/DetailsPage/DetailsPage';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import './App.css';
 import Navbar from './components/Navbar/Navbar';
+import LoginPage from './components/LoginPage/LoginPage';
+import RegisterPage from './components/RegisterPage/RegisterPage';
 function App() {
 
   return (
@@ -15,6 +17,8 @@ function App() {
           <Route path="/" element={<MainPage />} />
           <Route path="/app" element={<MainPage />} />
           <Route path="/details/:productId" element={<DetailsPage />} />
+          <Route path="/app/login" element={<LoginPage />} />
+<Route path="/app/register" element={<RegisterPage />} />
         </Routes>
         </>
   );
