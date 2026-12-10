@@ -1,22 +1,69 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { urlConfig } from '../../config';
+import { useAppContext } from '../../context/AuthContext';
 import './RegisterPage.css';
 
 function RegisterPage() {
-
     // Store form data
     const [firstName, setFirstName] = useState('');
     const [lastName, setLastName] = useState('');
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
+    const [errorMessage, setErrorMessage] = useState('');
+
+    // Authentication context
+    const navigate = useNavigate();
+    const { setIsLoggedIn, setUserName } = useAppContext();
 
     // Handle Register button
-    const handleRegister = () => {
-        console.log("Registration Data:", {
-            firstName,
-            lastName,
-            email,
-            password
-        });
+    const handleRegister = async () => {
+        setErrorMessage('');
+
+        try {
+            // Step 1: Call Backend Registration API
+            const response = await fetch(
+                `${urlConfig.backendUrl}/api/auth/register`,
+                {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        firstName,
+                        lastName,
+                        email,
+                        password
+                    })
+                }
+            );
+
+            // Step 2: Access response data
+            const data = await response.json();
+
+            if (!response.ok) {
+                setErrorMessage(
+                    data.message || 'Registration failed. Please try again.'
+                );
+                return;
+            }
+
+            // Store user details in session storage
+            sessionStorage.setItem('auth-token', data.authtoken);
+            sessionStorage.setItem('email', data.email);
+            sessionStorage.setItem('name', `${firstName} ${lastName}`);
+
+            // Update global authentication state
+            setUserName(`${firstName} ${lastName}`);
+            setIsLoggedIn(true);
+
+            // Navigate to Main Page
+            navigate('/app');
+
+        } catch (e) {
+            console.log('Error fetching details: ' + e.message);
+            setErrorMessage('Unable to connect to the server. Please try again.');
+        }
     };
 
     return (
@@ -57,6 +104,12 @@ function RegisterPage() {
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)}
                             />
+
+                            {errorMessage && (
+                                <small className="text-danger d-block mt-2">
+                                    {errorMessage}
+                                </small>
+                            )}
                         </div>
 
                         <div className="mb-3">

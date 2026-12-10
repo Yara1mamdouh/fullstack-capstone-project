@@ -4,22 +4,15 @@ const connectToDatabase = require('../models/db');
 const bcryptjs = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const logger = require('../logger');
-const dotenv = require('dotenv');
+require('dotenv').config();
 
-dotenv.config();
-
-// JWT Secret
 const jwtSecret = process.env.JWT_SECRET;
 
 router.post('/register', async (req, res) => {
     try {
-        // Task 1: Connect to MongoDB
         const db = await connectToDatabase();
+        const collection = db.collection('users');
 
-        // Task 2: Access users collection
-        const collection = db.collection("users");
-
-        // Task 3: Check for existing email
         const existingUser = await collection.findOne({
             email: req.body.email
         });
@@ -28,12 +21,11 @@ router.post('/register', async (req, res) => {
             return res.status(400).send('User already exists');
         }
 
-        // Hash password
         const salt = await bcryptjs.genSalt(10);
         const hash = await bcryptjs.hash(req.body.password, salt);
+
         const email = req.body.email;
 
-        // Task 4: Save user details in database
         const user = await collection.insertOne({
             firstName: req.body.firstName,
             lastName: req.body.lastName,
@@ -41,7 +33,6 @@ router.post('/register', async (req, res) => {
             password: hash
         });
 
-        // Task 5: Create JWT authentication
         const authtoken = jwt.sign(
             { userId: user.insertedId },
             jwtSecret
