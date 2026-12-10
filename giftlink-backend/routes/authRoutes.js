@@ -8,6 +8,7 @@ require('dotenv').config();
 
 const jwtSecret = process.env.JWT_SECRET;
 
+// REGISTER API
 router.post('/register', async (req, res) => {
     try {
         const db = await connectToDatabase();
@@ -43,6 +44,59 @@ router.post('/register', async (req, res) => {
         res.status(201).json({
             authtoken,
             email
+        });
+
+    } catch (e) {
+        logger.error(e);
+        return res.status(500).send('Internal server error');
+    }
+});
+
+// LOGIN API
+router.post('/login', async (req, res) => {
+    try {
+        // Task 1: Connect to MongoDB
+        const db = await connectToDatabase();
+
+        // Task 2: Access users collection
+        const collection = db.collection('users');
+
+        // Task 3: Find user by email
+        const user = await collection.findOne({
+            email: req.body.email
+        });
+
+        // Task 7: Check if user exists
+        if (!user) {
+            return res.status(404).send('User not found');
+        }
+
+        // Task 4: Compare entered password with hashed password
+        const passwordMatch = await bcryptjs.compare(
+            req.body.password,
+            user.password
+        );
+
+        if (!passwordMatch) {
+            return res.status(400).send('Invalid password');
+        }
+
+        // Task 5: Fetch user details
+        const userName = `${user.firstName} ${user.lastName}`;
+        const userEmail = user.email;
+
+        // Task 6: Create JWT authentication
+        const authtoken = jwt.sign(
+            { userId: user._id },
+            jwtSecret
+        );
+
+        logger.info('User logged in successfully');
+
+        res.json({
+            authtoken,
+            userName,
+            userEmail
         });
 
     } catch (e) {
