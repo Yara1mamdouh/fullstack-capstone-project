@@ -12,21 +12,19 @@ export default function Navbar() {
 
     const navigate = useNavigate();
 
+    // Restore authentication state from sessionStorage
     useEffect(() => {
         const authTokenFromSession = sessionStorage.getItem('auth-token');
         const nameFromSession = sessionStorage.getItem('name');
 
-        if (authTokenFromSession) {
-            if (isLoggedIn && nameFromSession) {
-                setUserName(nameFromSession);
-            } else {
-                sessionStorage.removeItem('auth-token');
-                sessionStorage.removeItem('name');
-                sessionStorage.removeItem('email');
-                setIsLoggedIn(false);
-            }
+        if (authTokenFromSession && nameFromSession) {
+            setIsLoggedIn(true);
+            setUserName(nameFromSession);
+        } else {
+            setIsLoggedIn(false);
+            setUserName('');
         }
-    }, [isLoggedIn, setIsLoggedIn, setUserName]);
+    }, [setIsLoggedIn, setUserName]);
 
     const handleLogout = () => {
         sessionStorage.removeItem('auth-token');
