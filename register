@@ -1,0 +1,15 @@
+GitHub File:
+https://github.com/Yara1mamdouh/fullstack-capstone-project/blob/main/giftlink-backend/routes/authRoutes.js
+
+Registration Test:
+curl -i -X POST http://localhost:3060/api/auth/register \
+-H "Content-Type: application/json" \
+-d '{"firstName":"Test","lastName":"User","email":"testuser2026@example.com","password":"TestPass123!"}'
+
+Output:
+HTTP/1.1 201 Created
+{"email":"testuser2026@example.com"}
+
+Duplicate Registration Test:
+HTTP/1.1 400 Bad Request
+User already exists
